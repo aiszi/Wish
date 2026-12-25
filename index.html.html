@@ -1,0 +1,97 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WISH: списки желаний</title><meta property="og:title" content="WISH: списки желаний"><meta property="og:description" content="Желания и подарки для близких">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:640px;min-height:100vh;padding:16px;background:#160d11;color:#fbe9ec;font:16px/1.6 Manrope,system-ui,sans-serif;overflow-wrap:anywhere}
+html{background:#160d11;scroll-behavior:smooth}
+h1,h2,h3,nav a{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.1}h1{font-size:48px;margin:12px 0;color:#f7b9c6}h2{font-size:30px;margin:12px 0}h3{font-size:24px;margin:4px 0}
+nav{display:flex;align-items:center;gap:6px}nav a{font-size:30px;margin-right:auto;text-decoration:none;color:#fbe9ec;letter-spacing:2px}
+nav button{background:none;color:#fbe9ec;border:1px solid #6d4550;padding:2px 10px;font-size:13px}
+a{color:#f7b9c6}section{background:linear-gradient(160deg,#fbeaec,#ecd0d6);color:#2b171d;border:1px solid #ffc3d0;border-radius:22px;padding:20px;margin:16px 0;box-shadow:0 0 28px #f7a8bb33}
+section a{color:#8d3a52}
+input,button{font:inherit;border-radius:12px;padding:11px 16px;border:1px solid #b97787}
+input:not([type=checkbox]){display:block;width:100%;margin:8px 0;background:#fff6f7;color:#2b171d}
+button{background:#f7a8bb;color:#2b171d;border-color:transparent;font-weight:600;margin:4px 4px 4px 0;cursor:pointer}
+progress{width:100%;accent-color:#b24c6a}
+.hero{text-align:center;padding:8px 0}.hero svg{width:100%;max-width:340px;filter:drop-shadow(0 0 8px #ff9db4) drop-shadow(0 0 24px #ff7d9c88)}
+.hero a{display:inline-block;background:#f7a8bb;color:#2b171d;padding:12px 28px;border-radius:12px;text-decoration:none;font-weight:600}
+.auth{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.auth input{flex-basis:100%}
+.auth button{flex:1;margin:0;padding:8px 6px;font-size:13px}
+.auth button:not([type=button]){flex:0 0 70%;margin:8px 15%;padding:14px;font-size:19px}
+</style></head><body><nav id="nav"></nav><p id="msg" role="status"></p><main id="app"></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const db=supabase.createClient('https://yuozkabncbxpqlnxusgn.supabase.co','sb_publishable_IVuYAWzDubhVdWW32HGxRg_NyIToKBv');
+const K='email pass login signup forgot logout title desc create wish link goal add publish unpublish del card save incoming confirm reject share copy copied reserve reserved cancel amount anon sent note pending confirmed rejected check newpass mine pay'.split(' ');
+const L={
+ru:'Эл. почта|Пароль (от 8 символов)|Войти|Зарегистрироваться|Забыли пароль?|Выйти|Название списка|Описание|Создать список|Желание|Ссылка на товар|Цель сбора, ₸|Добавить|Опубликовать|Снять с публикации|Удалить|Номер карты для подарков (16 цифр)|Сохранить|Входящие переводы|Деньги пришли|Не пришли|Поделиться|Копировать ссылку|Скопировано|Забронировать|Забронировано|Отменить бронь|Сумма, ₸|Анонимно|Я перевёл деньги|Переведите в приложении банка, затем нажмите кнопку. Получатель проверит поступление. Никому не сообщайте CVV, PIN и SMS-коды.|ожидает|подтверждён|отклонён|Проверьте почту|Новый пароль|Мои списки|Подарить деньги',
+kk:'Эл. пошта|Құпиясөз (кемінде 8 таңба)|Кіру|Тіркелу|Құпиясөзді ұмыттыңыз ба?|Шығу|Тізім атауы|Сипаттамасы|Тізім құру|Тілек|Тауар сілтемесі|Жинақ мақсаты, ₸|Қосу|Жариялау|Жариядан алу|Жою|Сыйлыққа арналған карта нөмірі (16 сан)|Сақтау|Келген аударымдар|Ақша түсті|Түспеді|Бөлісу|Сілтемені көшіру|Көшірілді|Брондау|Брондалған|Бронды болдырмау|Сома, ₸|Анонимді|Мен ақша аудардым|Банк қосымшасында аударып, батырманы басыңыз. Алушы түскенін тексереді. CVV, PIN және SMS-кодты ешкімге айтпаңыз.|күтілуде|расталды|қабылданбады|Поштаңызды тексеріңіз|Жаңа құпиясөз|Менің тізімдерім|Ақша сыйлау',
+en:'Email|Password (8+ characters)|Log in|Sign up|Forgot password?|Log out|List title|Description|Create list|Wish|Product link|Fundraising goal, ₸|Add|Publish|Unpublish|Delete|Card number for gifts (16 digits)|Save|Incoming transfers|Money arrived|Not received|Share|Copy link|Copied|Reserve|Reserved|Cancel reservation|Amount, ₸|Anonymous|I transferred the money|Transfer in your banking app, then press the button. The recipient will check it arrived. Never share CVV, PIN or SMS codes.|pending|confirmed|rejected|Check your email|New password|My lists|Send money'};
+let lang='ru',uid,recover=false,turn=0;try{lang=localStorage.lang||'ru'}catch{}
+const t=k=>L[lang].split('|')[K.indexOf(k)];
+const $=id=>document.getElementById(id);
+function el(tag,parent,text,props={}){const e=Object.assign(document.createElement(tag),props);if(text!=null)e.textContent=text;parent.append(e);return e}
+const btn=(parent,key,fn)=>el('button',parent,t(key),{type:'button',onclick:fn});
+async function run(q,ok='✓'){const {error}=await q;$('msg').textContent=error?error.message:ok;await render();return !error}
+function form(parent,fields,key,submit){const f=el('form',parent);for(const [name,label,type,opt] of fields){const i=el('input',f,null,{name,type:type||'text',placeholder:t(label),required:!opt});i.setAttribute('aria-label',t(label));if(type==='password')i.minLength=8;if(type==='number')i.min=1}
+ el('button',f,t(key));f.onsubmit=e=>{e.preventDefault();submit(Object.fromEntries(new FormData(f)),f)};return f}
+async function copy(url){try{await navigator.clipboard.writeText(url);$('msg').textContent=t('copied')}catch{prompt('',url)}}
+function links(parent,p){const url=location.origin+location.pathname+'#w/'+p.id;
+ btn(parent,'share',async()=>{if(!navigator.share)return copy(url);try{await navigator.share({title:p.title,url})}catch{}});btn(parent,'copy',()=>copy(url))}
+
+async function render(){
+ const n=++turn,app=document.createDocumentFragment(),id=location.hash.startsWith('#w/')&&location.hash.slice(3);
+ const nav=$('nav');nav.textContent='';el('a',nav,'WISH ',{href:'#'});
+ for(const l in L)el('button',nav,l.toUpperCase(),{onclick:()=>{lang=l;try{localStorage.lang=l}catch{}render()}});
+ if(recover)form(app,[['p','newpass','password']],'save',async v=>{recover=!await run(db.auth.updateUser({password:v.p}))});
+ if(id)await view(app,id);else if(uid)await home(app);else auth(app);
+ if(n===turn){$('app').textContent='';$('app').append(app)}
+}
+function auth(app){const H={ru:['Желания, которые сбываются','Соберите список и поделитесь им с близкими.','Начать'],kk:['Орындалатын тілектер','Тізім құрып, жақындарыңызбен бөлісіңіз.','Бастау'],en:['Wishes that come true','Make a list and share it with people you love.','Get started']}[lang];
+ const h=el('div',app,null,{className:'hero'});
+ h.innerHTML='<svg viewBox="0 0 300 200" aria-hidden="true" fill="#f7a8bb22" stroke="#ffc9d5" stroke-width="2" stroke-linecap="round"><path d="M150 90C110 20 35 25 45 80s75 35 105 10C180 20 265 25 255 80s-75 35-105 10"/><path d="M150 90C115 55 70 50 68 75s45 28 82 15c35-40 80-45 82-20s-45 33-82 20M143 98C130 135 105 155 75 185l28-6 6 18c20-35 35-65 41-99 6 34 21 64 41 99l6-18 28 6c-30-30-55-50-68-87"/><ellipse cx="150" cy="90" rx="13" ry="11" fill="#f7a8bb"/></svg>';
+ el('h1',h,H[0]);el('p',h,H[1]);el('a',h,H[2],{href:'javascript:void 0',onclick:()=>box.scrollIntoView()});
+ const box=el('section',app);
+ const f=form(box,[['email','email','email'],['password','pass','password']],'login',v=>run(db.auth.signInWithPassword(v)));
+ f.className='auth';btn(f,'signup',()=>{if(f.reportValidity())run(db.auth.signUp({...Object.fromEntries(new FormData(f)),options:{emailRedirectTo:location.origin+location.pathname}}))});
+ btn(f,'forgot',()=>run(db.auth.resetPasswordForEmail(f.email.value,{redirectTo:location.origin+location.pathname}),t('check')))}
+async function home(app){
+ const [a,b]=await Promise.all([db.from('publications').select('*,wishes(*)').eq('owner',uid),db.rpc('incoming')]);
+ if(a.error)$('msg').textContent=a.error.message;
+ btn(app,'logout',()=>db.auth.signOut());
+ form(app,[['n','card']],'save',v=>run(db.from('cards').upsert({user_id:uid,number:v.n.replace(/\s/g,'')}))).firstChild.inputMode='numeric';
+ form(el('section',app),[['title','title'],['description','desc','text',1]],'create',v=>run(db.from('publications').insert(v)));
+ el('h2',app,t('mine'));
+ for(const p of a.data||[]){const c=el('section',app);el('a',el('h3',c),p.title,{href:'#w/'+p.id});
+  for(const w of p.wishes){const d=el('div',c,w.name+' ');btn(d,'del',()=>run(db.from('wishes').delete().eq('id',w.id)))}
+  form(c,[['name','wish'],['url','link','url',1],['goal','goal','number',1]],'add',v=>run(db.from('wishes').insert({publication_id:p.id,name:v.name,url:v.url||null,goal:v.goal||null})));
+  btn(c,p.published?'unpublish':'publish',()=>run(db.from('publications').update({published:!p.published}).eq('id',p.id)));
+  if(p.published)links(c,p);
+  btn(c,'del',()=>confirm(t('del')+'?')&&run(db.from('publications').delete().eq('id',p.id)))}
+ el('h2',app,t('incoming'));
+ for(const x of b.data||[]){const c=el('section',app,`${x.wish}: ${x.amount} ₸, ${x.donor?x.donor.slice(0,11):t('anon')} (${t(x.status)}) `);
+  if(x.status==='pending'){btn(c,'confirm',()=>run(db.rpc('decide',{c:x.id,ok:true})));btn(c,'reject',()=>run(db.rpc('decide',{c:x.id,ok:false})))}}
+}
+async function view(app,id){
+ const {data:p}=await db.from('publications').select('*,wishes(*)').eq('id',id).maybeSingle();
+ if(!p){el('h1',app,'404');return}
+ const s=(await db.rpc('wish_status',{p:id})).data||[];
+ const mine=uid?((await db.from('reservations').select('wish_id')).data||[]).map(x=>x.wish_id):[];
+ el('h1',app,p.title);el('p',app,p.description);if(p.published)links(app,p);
+ const guest=!uid,owner=uid===p.owner;
+ if(guest)el('a',el('p',app),t('login')+' / '+t('signup'),{href:'#'});
+ for(const w of p.wishes){const c=el('section',app),st=s.find(x=>x.wish_id===w.id)||{};el('h2',c,w.name);
+  if(/^https?:\/\//.test(w.url))el('a',c,t('link'),{href:w.url,target:'_blank',rel:'noopener nofollow'});
+  if(w.goal){el('progress',c,null,{max:w.goal,value:st.collected||0});el('p',c,`${st.collected||0} / ${w.goal} ₸`)}
+  const r=el('p',c);
+  if(mine.includes(w.id))btn(r,'cancel',()=>run(db.from('reservations').delete().eq('wish_id',w.id)));
+  else if(st.reserved)r.textContent=t('reserved');
+  else if(!guest&&!owner)btn(r,'reserve',()=>run(db.from('reservations').insert({wish_id:w.id})));
+  if(w.goal&&!guest&&!owner){const b=btn(c,'pay',async()=>{const {data}=await db.rpc('get_card',{w:w.id});b.remove();if(!data){el('p',c,'—');return}
+   el('p',el('b',c),data);el('p',c,t('note'));
+   const f=form(c,[['a','amount','number']],'sent',v=>run(db.from('contributions').insert({wish_id:w.id,amount:+v.a,anonymous:!!v.anon}),t('pending')));
+   const lab=el('label',f,' '+t('anon'));lab.prepend(Object.assign(document.createElement('input'),{type:'checkbox',name:'anon',checked:true}))})}}
+}
+db.auth.onAuthStateChange((e,s)=>{const next=s?.user.id;if(e==='PASSWORD_RECOVERY')recover=true;else if(e!=='INITIAL_SESSION'&&next===uid)return;uid=next;setTimeout(render)});
+onhashchange=()=>{$('msg').textContent='';render()};
+</script></body></html>
