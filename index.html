@@ -24,15 +24,17 @@ progress{width:100%;accent-color:#b24c6a}
 .stories span{display:grid;place-items:center;width:66px;height:66px;margin:auto;border-radius:50%;border:2px solid #6d4550;font:600 28px 'Cormorant Garamond',serif}.stories .on span{border-color:#f7a8bb;box-shadow:0 0 14px #f7a8bb}.stories small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}.grid button{aspect-ratio:1;margin:0;padding:0;border-radius:4px;overflow:hidden;background:#ecd0d6;min-width:0}.grid img{width:100%;height:100%;object-fit:cover;display:block}
 .file{display:block;margin:8px 0;padding:11px;border:1px dashed #b97787;border-radius:12px;text-align:center}.file input{display:none}.done{background:#f7a8bb}.photo{width:100%;border-radius:14px}
+body{padding-bottom:100px}#tabs{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));max-width:620px;margin:auto;display:flex;background:#2a1a20ee;border:1px solid #6d4550;border-radius:28px;padding:4px}#tabs button{flex:1;background:none;color:#fbe9ec;margin:0;padding:4px;font-size:22px;line-height:1.1}#tabs small{display:block;font-size:11px}
+article{border-bottom:1px solid #4a2d36;padding:16px 0}.who{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fbe9ec}.who img{width:42px;height:42px;border-radius:50%}section .who{color:#2b171d}
 </style></head><body><nav id="nav"></nav><p id="msg" role="status"></p><main id="app"></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 const db=supabase.createClient('https://yuozkabncbxpqlnxusgn.supabase.co','sb_publishable_IVuYAWzDubhVdWW32HGxRg_NyIToKBv');
-const K='email pass login signup forgot logout title desc create wish link goal add publish unpublish del card save incoming confirm reject share copy copied reserve reserved cancel amount anon sent note pending confirmed rejected check newpass mine pay edit name lists wishes photo newlist'.split(' ');
+const K='email pass login signup forgot logout title desc create wish link goal add publish unpublish del card save incoming confirm reject share copy copied reserve reserved cancel amount anon sent note pending confirmed rejected check newpass mine pay edit name lists wishes photo newlist feed money profile code'.split(' ');
 const L={
-ru:'Эл. почта|Пароль (от 8 символов)|Войти|Зарегистрироваться|Забыли пароль?|Выйти|Название списка|Описание|Создать список|Желание|Ссылка на товар|Цель сбора, ₸|Добавить|Опубликовать|Снять с публикации|Удалить|Номер карты для подарков (16 цифр)|Сохранить|Входящие переводы|Деньги пришли|Не пришли|Поделиться|Копировать ссылку|Скопировано|Забронировать|Забронировано|Отменить бронь|Сумма, ₸|Анонимно|Я перевёл деньги|Переведите в приложении банка, затем нажмите кнопку. Получатель проверит поступление. Никому не сообщайте CVV, PIN и SMS-коды.|ожидает|подтверждён|отклонён|Проверьте почту|Новый пароль|Мои списки|Подарить деньги|Редактировать|Имя|списков|желаний|Фото|Новый список',
-kk:'Эл. пошта|Құпиясөз (кемінде 8 таңба)|Кіру|Тіркелу|Құпиясөзді ұмыттыңыз ба?|Шығу|Тізім атауы|Сипаттамасы|Тізім құру|Тілек|Тауар сілтемесі|Жинақ мақсаты, ₸|Қосу|Жариялау|Жариядан алу|Жою|Сыйлыққа арналған карта нөмірі (16 сан)|Сақтау|Келген аударымдар|Ақша түсті|Түспеді|Бөлісу|Сілтемені көшіру|Көшірілді|Брондау|Брондалған|Бронды болдырмау|Сома, ₸|Анонимді|Мен ақша аудардым|Банк қосымшасында аударып, батырманы басыңыз. Алушы түскенін тексереді. CVV, PIN және SMS-кодты ешкімге айтпаңыз.|күтілуде|расталды|қабылданбады|Поштаңызды тексеріңіз|Жаңа құпиясөз|Менің тізімдерім|Ақша сыйлау|Өңдеу|Аты|тізім|тілек|Фото|Жаңа тізім',
-en:'Email|Password (8+ characters)|Log in|Sign up|Forgot password?|Log out|List title|Description|Create list|Wish|Product link|Fundraising goal, ₸|Add|Publish|Unpublish|Delete|Card number for gifts (16 digits)|Save|Incoming transfers|Money arrived|Not received|Share|Copy link|Copied|Reserve|Reserved|Cancel reservation|Amount, ₸|Anonymous|I transferred the money|Transfer in your banking app, then press the button. The recipient will check it arrived. Never share CVV, PIN or SMS codes.|pending|confirmed|rejected|Check your email|New password|My lists|Send money|Edit profile|Name|lists|wishes|Photo|New list'};
+ru:'Эл. почта|Пароль (от 8 символов)|Войти|Зарегистрироваться|Забыли пароль?|Выйти|Название списка|Описание|Создать список|Желание|Ссылка на товар|Цель сбора, ₸|Добавить|Опубликовать|Снять с публикации|Удалить|Номер карты для подарков (16 цифр)|Сохранить|Входящие переводы|Деньги пришли|Не пришли|Поделиться|Копировать ссылку|Скопировано|Забронировать|Забронировано|Отменить бронь|Сумма, ₸|Анонимно|Я перевёл деньги|Переведите в приложении банка, затем нажмите кнопку. Получатель проверит поступление. Никому не сообщайте CVV, PIN и SMS-коды.|ожидает|подтверждён|отклонён|Проверьте почту|Новый пароль|Мои списки|Подарить деньги|Редактировать|Имя|списков|желаний|Фото|Новый список|Лента|Переводы|Профиль|Код из письма',
+kk:'Эл. пошта|Құпиясөз (кемінде 8 таңба)|Кіру|Тіркелу|Құпиясөзді ұмыттыңыз ба?|Шығу|Тізім атауы|Сипаттамасы|Тізім құру|Тілек|Тауар сілтемесі|Жинақ мақсаты, ₸|Қосу|Жариялау|Жариядан алу|Жою|Сыйлыққа арналған карта нөмірі (16 сан)|Сақтау|Келген аударымдар|Ақша түсті|Түспеді|Бөлісу|Сілтемені көшіру|Көшірілді|Брондау|Брондалған|Бронды болдырмау|Сома, ₸|Анонимді|Мен ақша аудардым|Банк қосымшасында аударып, батырманы басыңыз. Алушы түскенін тексереді. CVV, PIN және SMS-кодты ешкімге айтпаңыз.|күтілуде|расталды|қабылданбады|Поштаңызды тексеріңіз|Жаңа құпиясөз|Менің тізімдерім|Ақша сыйлау|Өңдеу|Аты|тізім|тілек|Фото|Жаңа тізім|Таспа|Аударым|Профиль|Хаттағы код',
+en:'Email|Password (8+ characters)|Log in|Sign up|Forgot password?|Log out|List title|Description|Create list|Wish|Product link|Fundraising goal, ₸|Add|Publish|Unpublish|Delete|Card number for gifts (16 digits)|Save|Incoming transfers|Money arrived|Not received|Share|Copy link|Copied|Reserve|Reserved|Cancel reservation|Amount, ₸|Anonymous|I transferred the money|Transfer in your banking app, then press the button. The recipient will check it arrived. Never share CVV, PIN or SMS codes.|pending|confirmed|rejected|Check your email|New password|My lists|Send money|Edit profile|Name|lists|wishes|Photo|New list|Feed|Transfers|Profile|Code from email'};
 let lang='ru',uid,recover=false,turn=0;try{lang=localStorage.lang||'ru'}catch{}
 const t=k=>L[lang].split('|')[K.indexOf(k)];
 const $=id=>document.getElementById(id);
@@ -50,7 +52,9 @@ async function render(){
  const nav=$('nav');nav.textContent='';el('a',nav,'WISH ',{href:'#'});
  for(const l in L)el('button',nav,l.toUpperCase(),{onclick:()=>{lang=l;try{localStorage.lang=l}catch{}render()}});
  if(recover)form(app,[['p','newpass','password']],'save',async v=>{recover=!await run(db.auth.updateUser({password:v.p}))});
- if(id)await view(app,id);else if(uid)await home(app);else auth(app);
+ const h=location.hash;tabs();
+ if(step)codeForm(app);else if(id)await view(app,id);else if(h.startsWith('#u/'))await person(app,h.slice(3));
+ else if(h==='#me'||h==='#login'){if(uid)await home(app);else auth(app)}else await feed(app);
  if(n===turn){$('app').textContent='';$('app').append(app)}
 }
 function auth(app){const H={ru:['Желания, которые сбываются','Соберите список и поделитесь им с близкими.','Начать'],kk:['Орындалатын тілектер','Тізім құрып, жақындарыңызбен бөлісіңіз.','Бастау'],en:['Wishes that come true','Make a list and share it with people you love.','Get started']}[lang];
@@ -59,8 +63,25 @@ function auth(app){const H={ru:['Желания, которые сбываютс
  el('h1',h,H[0]);el('p',h,H[1]);el('a',h,H[2],{href:'javascript:void 0',onclick:()=>box.scrollIntoView()});
  const box=el('section',app);
  const f=form(box,[['email','email','email'],['password','pass','password']],'login',v=>run(db.auth.signInWithPassword(v)));
- f.className='auth';btn(f,'signup',()=>{if(f.reportValidity())run(db.auth.signUp({...Object.fromEntries(new FormData(f)),options:{emailRedirectTo:location.origin+location.pathname}}))});
- btn(f,'forgot',()=>run(db.auth.resetPasswordForEmail(f.email.value,{redirectTo:location.origin+location.pathname}),t('check')))}
+ f.className='auth'; btn(f,'signup',async()=>{if(!f.reportValidity())return;const v=Object.fromEntries(new FormData(f));const {data,error}=await db.auth.signUp(v);if(error)$('msg').textContent=error.message;else if(!data.session){step={email:v.email,type:'signup'};$('msg').textContent=t('check');render()}});
+ btn(f,'forgot',async()=>{const email=f.elements.email.value;if(!email){f.elements.email.focus();return}const {error}=await db.auth.resetPasswordForEmail(email);if(error)$('msg').textContent=error.message;else{step={email,type:'recovery'};$('msg').textContent=t('check');render()}})}
+let step=null;
+function codeForm(app){const {email,type}=step,x=el('section',app);el('p',x,email);
+ form(x,[['token','code'],...(type==='recovery'?[['password','newpass','password']]:[])],'save',async v=>{const {error}=await db.auth.verifyOtp({email,token:v.token.trim(),type});if(error){$('msg').textContent=error.message;return}
+  if(type==='recovery'){const r=await db.auth.updateUser({password:v.password});if(r.error){$('msg').textContent=r.error.message;return}}step=null;location.hash='#me';render()})}
+const PH='data:image/gif;base64,R0lGODlhAQABAIAAAPeouwAAACwAAAAAAQABAAACAkQBADs=';
+function author(parent,id,u){const a=el('a',parent,null,{href:'#u/'+id,className:'who'});el('img',a,null,{src:u?.avatar||PH,alt:''});el('b',a,u?.name||u?.username.slice(0,11))}
+function grid(app,wishes,tap){const g=el('div',app,null,{className:'grid'});for(const w of wishes){const q=el('button',g,null,{type:'button',onclick:()=>tap(w)});if(w.image)el('img',q,null,{src:w.image,alt:w.name});else el('span',q,w.name)}}
+async function feed(app){const {data,error}=await db.from('publications').select('*,wishes(*),profiles!owner(name,avatar,username)').eq('published',true).order('created_at',{ascending:false}).limit(15);
+ if(error)$('msg').textContent=error.message;
+ for(const p of data||[]){const c=el('article',app);author(c,p.owner,p.profiles);el('a',el('h3',c),p.title,{href:'#w/'+p.id});el('p',c,p.description);grid(c,p.wishes.slice(0,6),()=>location.hash='#w/'+p.id);links(c,p)}}
+async function person(app,id){const [u,a]=await Promise.all([db.from('profiles').select('*').eq('id',id).single(),db.from('publications').select('*,wishes(*)').eq('owner',id).eq('published',true)]);
+ if(u.error){el('h1',app,'404');return}
+ author(app,id,u.data);for(const p of a.data||[]){el('a',el('h3',app),p.title,{href:'#w/'+p.id});grid(app,p.wishes,()=>location.hash='#w/'+p.id)}}
+function tabs(){$('tabs')?.remove();const n=el('div',document.body,null,{id:'tabs'});
+ for(const [icon,key,hash,pan] of [['⌂','feed','',''],['＋','add','#me','new'],['₸','money','#me','inc'],['☺','profile','#me','']]){
+  el('button',n,null,{type:'button',onclick:()=>{panel=pan;if(location.hash===hash||(!hash&&!location.hash))render();else location.hash=hash}}).append(icon,Object.assign(document.createElement('small'),{textContent:t(key)}))}}
+
 let sel=null,panel='',open=null;
 const shrink=file=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{const c=document.createElement('canvas'),m=Math.min(i.width,i.height);c.width=c.height=400;c.getContext('2d').drawImage(i,(i.width-m)/2,(i.height-m)/2,m,m,0,0,400,400);URL.revokeObjectURL(i.src);ok(c.toDataURL('image/jpeg',.7))};i.onerror=no;i.src=URL.createObjectURL(file)});
 function picker(parent,done){const l=el('label',parent,t('photo'),{className:'file'});const i=el('input',l,null,{type:'file',accept:'image/*'});i.onchange=async()=>{try{done(await shrink(i.files[0]),l)}catch{$('msg').textContent='error'}}}
@@ -104,7 +125,8 @@ async function view(app,id){
  const mine=uid?((await db.from('reservations').select('wish_id')).data||[]).map(x=>x.wish_id):[];
  el('h1',app,p.title);el('p',app,p.description);if(p.published)links(app,p);
  const guest=!uid,owner=uid===p.owner;
- if(guest)el('a',el('p',app),t('login')+' / '+t('signup'),{href:'#'});
+ if(guest)el('a',el('p',app),t('login')+' / '+t('signup'),{href:'#login'});
+ el('a',el('p',app),'← '+t('profile'),{href:'#u/'+p.owner});
  for(const w of p.wishes){const c=el('section',app),st=s.find(x=>x.wish_id===w.id)||{};el('h2',c,w.name);if(w.image)el('img',c,null,{src:w.image,alt:'',className:'photo'});
   if(/^https?:\/\//.test(w.url))el('a',c,t('link'),{href:w.url,target:'_blank',rel:'noopener nofollow'});
   if(w.goal){el('progress',c,null,{max:w.goal,value:st.collected||0});el('p',c,`${st.collected||0} / ${w.goal} ₸`)}
